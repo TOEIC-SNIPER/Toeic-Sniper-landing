@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="t-ink t-grain t-edge">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,7 +18,7 @@ html{scroll-behavior:smooth}
 img{max-width:100%}
 
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-body{margin:0;background:#000000;color:#F5F7FB;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--ink);color:#F5F7FB;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:#BFDBFF}a:hover{color:#FFFFFF}
 a:focus-visible,summary:focus-visible{outline:2px solid #8EC5FF;outline-offset:4px;border-radius:10px}
 h1,h2,h3{text-wrap:balance}
@@ -141,10 +141,15 @@ body.modal-open{overflow:hidden}
 .demo-full{position:absolute;right:18px;top:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(5,7,13,.55);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .demo-box.playing .demo-play{display:none}
 @media (max-width:600px){.demo-play .pulse{width:64px!important;height:64px!important}.demo-full{right:12px;top:12px;width:38px;height:38px}}
+
+:root{--ink:#000000}
+html.t-ink{--ink:#020307}
+html.t-grain body::after{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;background:url(data:image/png;base64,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) repeat;background-size:128px 128px;opacity:.022}
+html.t-edge .glass::after{content:"";position:absolute;top:0;left:max(14%,40px);right:max(14%,40px);height:1px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.30) 50%,rgba(255,255,255,0))}
 </style>
 </head>
 <body>
-<div style="position: relative; background: #000000; color: #F5F7FB; min-width: 0; overflow-x: clip">
+<div style="position: relative; background: var(--ink); color: #F5F7FB; min-width: 0; overflow-x: clip">
 
 <header style="position: sticky; top: 0; z-index: 30; background: rgba(8,10,16,0.62); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(255,255,255,0.08)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
@@ -222,7 +227,7 @@ body.modal-open{overflow:hidden}
 </div>
 </section>
 
-<section style="position: relative; padding: 140px 24px; background: linear-gradient(180deg, #000000 0%, #05070D 100%)">
+<section style="position: relative; padding: 140px 24px; background: linear-gradient(180deg, var(--ink) 0%, #05070D 100%)">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
 <p class="rv" style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: #8EC5FF">제안</p>
 <h2 class="rv" style="margin: 0; font-size: clamp(40px, 6.2vw, 88px); line-height: 1.12; letter-spacing: -0.04em; font-weight: 760"><span class="sh-soft" style="display: block">대형 학원과 에듀테크가 가진 무기를,</span><span class="sh" style="display: block">이제 중소 학원도 씁니다.</span></h2>
@@ -239,7 +244,7 @@ body.modal-open{overflow:hidden}
 </div>
 </section>
 
-<section style="position: relative; padding: 150px 24px; background: #000000; overflow: hidden">
+<section style="position: relative; padding: 150px 24px; background: var(--ink); overflow: hidden">
 <div aria-hidden="true" class="aur aur-2" style="right: -10%; top: 10%; width: 50vw; height: 50vw; max-width: 700px; max-height: 700px; opacity: 0.32; background: radial-gradient(circle, #2E5BFF 0%, rgba(46,91,255,0) 70%)"></div>
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 56px 72px">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
@@ -273,7 +278,7 @@ body.modal-open{overflow:hidden}
 </div>
 </section>
 
-<section id="solution" style="position: relative; padding: 150px 24px; background: linear-gradient(180deg, #000000 0%, #070A14 100%)">
+<section id="solution" style="position: relative; padding: 150px 24px; background: linear-gradient(180deg, var(--ink) 0%, #070A14 100%)">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
 <p class="rv" style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: #8EC5FF">솔루션</p>
@@ -316,7 +321,7 @@ body.modal-open{overflow:hidden}
 </div>
 </section>
 
-<section id="apps" style="position: relative; padding: 150px 24px; background: #000000; overflow: hidden">
+<section id="apps" style="position: relative; padding: 150px 24px; background: var(--ink); overflow: hidden">
 <div aria-hidden="true" class="aur aur-2" style="left: 20%; top: 0; width: 60vw; height: 40vw; max-width: 860px; max-height: 560px; opacity: 0.35; background: radial-gradient(ellipse, #2E5BFF 0%, rgba(46,91,255,0) 70%)"></div>
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
@@ -352,7 +357,7 @@ body.modal-open{overflow:hidden}
 </div>
 </section>
 
-<section style="position: relative; padding: 0 24px 150px; background: #000000">
+<section style="position: relative; padding: 0 24px 150px; background: var(--ink)">
 <figure class="rv" style="position: relative; max-width: 1240px; margin: 0 auto">
 <p class="sh-soft" style="margin: 0 0 32px; text-align: center; font-size: clamp(30px, 3.8vw, 54px); line-height: 1.15; letter-spacing: -0.03em; font-weight: 780">한 강의실 안에서, 앱과 강사가 함께.</p>
 <div style="width: 100%; max-width: 100%; border-radius: 36px; overflow: hidden; border: 1px solid rgba(142,197,255,0.25); box-shadow: 0 40px 120px -40px rgba(106,165,246,0.55)">
@@ -361,7 +366,7 @@ body.modal-open{overflow:hidden}
 </figure>
 </section>
 
-<section id="income" style="position: relative; padding: 160px 24px; background: #000000; overflow: hidden">
+<section id="income" style="position: relative; padding: 160px 24px; background: var(--ink); overflow: hidden">
 <div aria-hidden="true" class="aur" style="left: 50%; top: 50%; width: 80vw; height: 50vw; max-width: 1100px; max-height: 700px; margin: -25vw 0 0 -40vw; opacity: 0.38; background: radial-gradient(ellipse, #6AA5F6 0%, rgba(46,91,255,0.4) 35%, rgba(0,0,0,0) 70%)"></div>
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
@@ -399,7 +404,7 @@ body.modal-open{overflow:hidden}
 </div>
 </section>
 
-<section style="position: relative; padding: 150px 24px; background: linear-gradient(180deg, #000000 0%, #05070D 100%)">
+<section style="position: relative; padding: 150px 24px; background: linear-gradient(180deg, var(--ink) 0%, #05070D 100%)">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-direction: column; gap: 22px; max-width: 900px">
 <p class="rv" style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: #8EC5FF">함께하는 곳</p>
@@ -442,7 +447,7 @@ body.modal-open{overflow:hidden}
 </div>
 </section>
 
-<section id="start" style="position: relative; padding: 150px 24px; background: linear-gradient(180deg, #05070D 0%, #000000 100%)">
+<section id="start" style="position: relative; padding: 150px 24px; background: linear-gradient(180deg, #05070D 0%, var(--ink) 100%)">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
 <div style="display: flex; flex-direction: column; gap: 22px; max-width: 900px">
 <p class="rv" style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: #8EC5FF">도입 절차</p>
@@ -463,7 +468,7 @@ body.modal-open{overflow:hidden}
 </div>
 </section>
 
-<section style="position: relative; padding: 150px 24px; background: #000000">
+<section style="position: relative; padding: 150px 24px; background: var(--ink)">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
 <p class="rv" style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: #8EC5FF">신뢰</p>
@@ -480,7 +485,7 @@ body.modal-open{overflow:hidden}
 </div>
 </section>
 
-<section id="faq" style="position: relative; padding: 150px 24px; background: linear-gradient(180deg, #000000 0%, #05070D 100%)">
+<section id="faq" style="position: relative; padding: 150px 24px; background: linear-gradient(180deg, var(--ink) 0%, #05070D 100%)">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-direction: column; gap: 22px; max-width: 900px">
 <p class="rv" style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: #8EC5FF">자주 묻는 질문</p>
@@ -547,7 +552,7 @@ body.modal-open{overflow:hidden}
 </div>
 </section>
 
-<section id="contact" style="position: relative; padding: 170px 24px 180px; background: #000000; overflow: hidden; text-align: center">
+<section id="contact" style="position: relative; padding: 170px 24px 180px; background: var(--ink); overflow: hidden; text-align: center">
 <div aria-hidden="true" class="aur" style="left: 50%; top: 40%; width: 70vw; height: 50vw; max-width: 980px; max-height: 700px; margin: -25vw 0 0 -35vw; opacity: 0.45; background: radial-gradient(ellipse, #6AA5F6 0%, rgba(123,92,255,0.35) 40%, rgba(0,0,0,0) 70%)"></div>
 <div style="position: relative; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 30px">
 <div aria-hidden="true" style="position: relative; width: 220px; height: 220px">
@@ -572,7 +577,7 @@ body.modal-open{overflow:hidden}
 </div>
 </section>
 
-<footer style="border-top: 1px solid rgba(255,255,255,0.08); padding: 40px 24px 56px; background: #000000">
+<footer style="border-top: 1px solid rgba(255,255,255,0.08); padding: 40px 24px 56px; background: var(--ink)">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; font-size: 13px; line-height: 1.7; color: #7C879A">
 <span style="font-size: 15px; color: #F5F7FB"><span style="font-weight: 330">토익 특강</span> <span style="font-weight: 780">솔루션</span></span>
 <span style="flex: 1 1 420px; min-width: 0; max-width: 680px">사용료 구간과 세부 조건은 계약 단계에서 정합니다. 토익 과정 개설에 필요한 인허가 요건은 운영하시는 분이 직접 확인하셔야 합니다.</span>
