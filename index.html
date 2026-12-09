@@ -765,9 +765,9 @@ body.modal-open{overflow:hidden}
       '연락처': val('phone'),
       '지역': val('region') || '-',
       '문의 내용': val('msg') || '-',
-      _subject: subject,
-      _gotcha: val('_gotcha')
+      _subject: subject
     };
+    if (val('_gotcha')) { formPanel.hidden = true; donePanel.hidden = false; return; }
     submitBtn.disabled = true;
     submitBtn.textContent = '보내는 중…';
     statusMsg.textContent = '';
